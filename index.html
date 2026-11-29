@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Karthika A | Business Analyst Portfolio</title>
+
+    <meta name="description"
+        content="Explore Karthika A's Business Analyst portfolio, projects, skills and experience.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+<header class="game-header">
+
+    <div class="profile-mini">
+        <div class="avatar">KA</div>
+        <div>
+            <h3>Karthika A</h3>
+            <p>Lv. 1</p>
+        </div>
+    </div>
+
+    <div class="analyst-card">
+        <h2>Turning data into meaningful decisions.</h2>
+        <p>Curious mind. Analytical thinking.</p>
+        <span>Open to Opportunities</span>
+    </div>
+
+<div class="audio-controls">
+    <button id="sound-toggle" type="button">
+        🔊 Sound On
+    </button>
+
+    <button id="music-toggle" type="button">
+        🎵 Music Off
+    </button>
+</div>
+
+<audio id="background-music"
+       src="assets/background-music.mp3"
+       loop
+       preload="none">
+</audio>
+</div>
+
+
+</header>
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard">
+
+        <div class="dashboard-heading">
+            <h2>Pick an area to explore</h2>
+            <p>Explore all six sections and discover my journey.</p>
+        </div>
+
+        <!-- SIX DASHBOARD CARDS -->
+        <section class="explore-grid" aria-label="Portfolio sections">
+
+            <button class="explore-card yellow" data-panel="character"
+                aria-label="Explore Character">
+                <span class="card-icon">♙</span>
+                <strong>Character</strong>
+                <small>Profile and stats</small>
+            </button>
+
+            <button class="explore-card pink" data-panel="quest"
+                aria-label="Explore Quest Log">
+                <span class="card-icon">▣</span>
+                <strong>Quest Log</strong>
+                <small>Experience and CV</small>
+            </button>
+
+            <button class="explore-card orange" data-panel="analysis"
+                aria-label="Explore Analysis Lab">
+                <span class="card-icon">▥</span>
+                <strong>Analysis Lab</strong>
+                <small>How I think</small>
+            </button>
+
+            <button class="explore-card teal" data-panel="inventory"
+                aria-label="Explore Inventory">
+                <span class="card-icon">▦</span>
+                <strong>Inventory</strong>
+                <small>Dashboards and projects</small>
+            </button>
+
+            <button class="explore-card yellow" data-panel="skills"
+                aria-label="Explore Skill Tree">
+                <span class="card-icon">ϟ</span>
+                <strong>Skill Tree</strong>
+                <small>Skills and tools</small>
+            </button>
+
+            <button class="explore-card pink" data-panel="contact"
+                aria-label="Explore Join Party">
+                <span class="card-icon">☏</span>
+                <strong>Join Party</strong>
+                <small>Contact and hire</small>
+            </button>
+
+        </section>
+
+        <div class="keyboard-hint">
+            Use <kbd>←</kbd> <kbd>→</kbd> to move,
+            <kbd>Enter</kbd> to open,
+            <kbd>Esc</kbd> to close.
+        </div>
+
+    </main>
+
+
+    <!-- CHARACTER PANEL -->
+    <section class="panel" id="character" aria-labelledby="character-title"
+        aria-hidden="true">
+
+        <div class="panel-header yellow">
+            <h2 id="character-title">Character · Profile and stats</h2>
+            <button class="close-panel" aria-label="Close panel">×</button>
+        </div>
+
+        <div class="panel-body">
+
+            <div class="character-profile">
+                <img src="assets/karthika-photo.png"
+                    alt="Karthika A - Business Analyst">
+
+                <div>
+                    <h3>Karthika A</h3>
+                    <p>MBA Graduate · Business Analytics</p>
+                    <p>Karaikudi, Tamil Nadu, India</p>
+                </div>
+            </div>
+
+            <p>
+                I am an MBA graduate specializing in Business Analytics,
+                with experience in business analysis, workflow mapping,
+                requirements gathering and stakeholder communication.
+            </p>
+
+            <p>
+                During my Business Analyst internship, I worked on
+                market research, data validation, workflow analysis
+                and business documentation.
+            </p>
+
+            <p>
+                I have also independently developed Business Analysis
+                portfolio projects involving requirement documentation,
+                process mapping, gap analysis and root-cause analysis.
+            </p>
+
+            <p>
+                My goal is to understand business challenges, translate
+                requirements into structured solutions and support
+                better decision-making through data.
+            </p>
+
+            <h3 class="panel-subtitle">Academic stats</h3>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <strong>7.90</strong>
+                    <span>MBA CGPA</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong>9.14</strong>
+                    <span>B.Com CGPA</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong>4</strong>
+                    <span>Portfolio projects</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong>6</strong>
+                    <span>Training / certifications</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- QUEST LOG PANEL -->
+    <section class="panel" id="quest" aria-labelledby="quest-title"
+        aria-hidden="true">
+
+        <div class="panel-header pink">
+            <h2 id="quest-title">Quest Log · Experience and CV</h2>
+            <button class="close-panel" aria-label="Close panel">×</button>
+        </div>
+
+        <div class="panel-body">
+
+            <div class="resume-card">
+                <h3>Curriculum Vitae</h3>
+                <p>Explore my professional background and qualifications.</p>
+
+                <a href="./assets/Business%20analyst%20resume.pdf"
+                    download="Karthika_Resume.pdf"
+                    class="action-button">
+                    ↓ Download Resume (PDF)
+                </a>
+            </div>
+
+            <article class="experience-card">
+                <span class="status-tag">Internship</span>
+                <h3>Business Analyst Intern</h3>
+                <h4>KultureHire</h4>
+                <p class="date-label">July 2024 – August 2024</p>
+
+                <ul>
+                    <li>Mapped talent platform workflows to identify process gaps and inefficiencies.</li>
+                    <li>Performed data validation and cleaning for accurate stakeholder-facing deliverables.</li>
+                    <li>Conducted market research and documented findings for product and marketing teams.</li>
+                </ul>
+
+                <div class="tag-list">
+                    <span>Workflow Mapping</span>
+                    <span>Data Validation</span>
+                    <span>Market Research</span>
+                </div>
+            </article>
+
+            <article class="experience-card">
+                <span class="status-tag">Previous Role</span>
+                <h3>Business Development Executive</h3>
+                <h4>Whizoid Studio</h4>
+                <p class="date-label">August 2023 – January 2024</p>
+
+                <ul>
+                    <li>Documented and maintained CRM workflows and outreach processes.</li>
+                    <li>Prepared pipeline reports tracking lead volume and conversion rates.</li>
+                    <li>Coordinated with internal teams while managing multiple concurrent tasks.</li>
+                </ul>
+
+                <div class="tag-list">
+                    <span>CRM</span>
+                    <span>Pipeline Reporting</span>
+                    <span>Coordination</span>
+                </div>
+            </article>
+
+            <h3 class="panel-subtitle">Education</h3>
+
+            <article class="experience-card">
+                <h3>MBA – Business Analytics</h3>
+                <p>Amity University Online</p>
+                <strong>CGPA: 7.90 / 10</strong>
+            </article>
+
+            <article class="experience-card">
+                <h3>Bachelor of Commerce (B.Com)</h3>
+                <p>Thiagarajar College, Madurai</p>
+                <strong>CGPA: 9.14 / 10</strong>
+            </article>
+
+            <h3 class="panel-subtitle">Training and certifications</h3>
+
+            <ul class="certification-list">
+                <li>Data Analytics & Visualization – Accenture (Forage)</li>
+                <li>Effective Data Storytelling – TATA (Forage)</li>
+                <li>Business Analysis Basics – Simplilearn</li>
+                <li>Project Management Fundamentals – Techcanvass</li>
+                <li>McKinsey Forward – Core Skills</li>
+                <li>Infosys Springboard Pragati Cohort 6</li>
+            </ul>
+
+        </div>
+    </section>
+
+
+    <!-- ANALYSIS LAB PANEL -->
+    <section class="panel" id="analysis" aria-labelledby="analysis-title"
+        aria-hidden="true">
+
+        <div class="panel-header orange">
+            <h2 id="analysis-title">Analysis Lab · How I think</h2>
+            <button class="close-panel" aria-label="Close panel">×</button>
+        </div>
+
+        <div class="panel-body">
+
+            <p>
+                Business Analysis is about understanding the actual
+                problem before jumping to a solution.
+            </p>
+
+            <div class="analysis-step">
+                <span>01</span>
+                <div>
+                    <h3>Understand the problem</h3>
+                    <p>Identify the business challenge, objectives and stakeholder concerns.</p>
+                </div>
+            </div>
+
+            <div class="analysis-step">
+                <span>02</span>
+                <div>
+                    <h3>Gather requirements</h3>
+                    <p>Ask relevant questions and understand stakeholder expectations.</p>
+                </div>
+            </div>
+
+            <div class="analysis-step">
+                <span>03</span>
+                <div>
+                    <h3>Analyze the process</h3>
+                    <p>Study workflows, identify gaps and investigate possible root causes.</p>
+                </div>
+            </div>
+
+            <div class="analysis-step">
+                <span>04</span>
+                <div>
+                    <h3>Document the solution</h3>
+                    <p>Translate findings into requirements, process flows and user stories.</p>
+                </div>
+            </div>
+
+            <div class="analysis-step">
+                <span>05</span>
+                <div>
+                    <h3>Support better decisions</h3>
+                    <p>Use data, reports and dashboards to communicate insights.</p>
+                </div>
+            </div>
+
+            <div class="case-study-card">
+                <h3>My approach</h3>
+                <p>
+                    I combine structured business analysis,
+                    data exploration and clear documentation
+                    to understand business problems and
+                    support practical solutions.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- INVENTORY / PROJECTS PANEL -->
+    <section class="panel" id="inventory" aria-labelledby="inventory-title"
+        aria-hidden="true">
+
+        <div class="panel-header teal">
+            <h2 id="inventory-title">Inventory · My projects</h2>
+            <button class="close-panel" aria-label="Close panel">×</button>
+        </div>
+
+        <div class="panel-body">
+
+            <p>Explore my Business Analysis, data analytics and dashboard projects.</p>
+
+            <article class="project-item">
+                <span class="project-number">01 · BUSINESS ANALYSIS</span>
+                <h3>Inventory Dispute Analysis & Resolution</h3>
+                <p>
+                    An end-to-end Business Analysis portfolio project
+                    focused on identifying the root cause of inventory
+                    discrepancies and improving operational processes.
+                </p>
+                <div class="tag-list">
+                    <span>BRD / FRD</span>
+                    <span>Gap Analysis</span>
+                    <span>User Stories</span>
+                    <span>Process Mapping</span>
+                </div>
+                <a href="https://github.com/Karthikaa-A/BA-Portfolio-Inventory-Dispute"
+                    target="_blank" rel="noopener noreferrer" class="action-button">
+                    View Project ↗
+                </a>
+            </article>
+
+            <article class="project-item">
+                <span class="project-number">02 · DATA ANALYTICS</span>
+                <h3>ABC Analysis for Effective Inventory Management</h3>
+                <p>
+                    Applied ABC and VED frameworks to hospital
+                    inventory data and developed a hybrid
+                    priority matrix with Power BI KPI dashboards.
+                </p>
+                <div class="tag-list">
+                    <span>Python</span>
+                    <span>Pandas</span>
+                    <span>Power BI</span>
+                    <span>ABC / VED</span>
+                </div>
+                <a href="https://linkjar.cc/cadcfd0f/"
+                    target="_blank" rel="noopener noreferrer" class="action-button">
+                    View Project ↗
+                </a>
+            </article>
+
+            <article class="project-item">
+                <span class="project-number">03 · EXCEL DASHBOARD</span>
+                <h3>Vrinda Sales Report – Excel Dashboard</h3>
+                <p>
+                    Developed an interactive Excel dashboard
+                    using Pivot Tables, slicers and formulas
+                    to analyze sales performance and track
+                    business KPIs across 12 months.
+                </p>
+                <div class="tag-list">
+                    <span>Excel</span>
+                    <span>Pivot Tables</span>
+                    <span>Slicers</span>
+                    <span>Data Visualization</span>
+                </div>
+                <a href="https://github.com/Karthikaa-A/Vrinda-Sales-Report"
+                    target="_blank" rel="noopener noreferrer" class="action-button">
+                    View Project ↗
+                </a>
+            </article>
+
+            <article class="project-item">
+                <span class="project-number">04 · MACHINE LEARNING</span>
+                <h3>House Price Prediction – Simple Linear Regression</h3>
+                <p>
+                    Developed a machine learning model using
+                    Simple Linear Regression to predict house prices.
+                </p>
+                <div class="tag-list">
+                    <span>Python</span>
+                    <span>Pandas</span>
+                    <span>NumPy</span>
+                    <span>Scikit-learn</span>
+                </div>
+                <a href="https://github.com/Karthikaa-A/House-Price-Prediction-Simple-Linear-Regression"
+                    target="_blank" rel="noopener noreferrer" class="action-button">
+                    View Project ↗
+                </a>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- SKILL TREE PANEL -->
+    <section class="panel" id="skills" aria-labelledby="skills-title"
+        aria-hidden="true">
+
+        <div class="panel-header yellow">
+            <h2 id="skills-title">Skill Tree · Skills and tools</h2>
+            <button class="close-panel" aria-label="Close panel">×</button>
+        </div>
+
+        <div class="panel-body">
+
+            <p>My current skills and areas of professional development.</p>
+
+            <div class="skill-category">
+                <h3>Data and Reporting</h3>
+                <div class="tag-list">
+                    <span>Excel</span>
+                    <span>SQL</span>
+                    <span>Power BI</span>
+                    <span>Python</span>
+                    <span>Google Sheets</span>
+                    <span>Data Cleaning</span>
+                    <span>Data Validation</span>
+                    <span>KPI Reporting</span>
+                    <span>Dashboards</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Business Analysis</h3>
+                <div class="tag-list">
+                    <span>Requirements Gathering</span>
+                    <span>Root-Cause Analysis</span>
+                    <span>Trend Analysis</span>
+                    <span>Gap Analysis</span>
+                    <span>Stakeholder Communication</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Process and Documentation</h3>
+                <div class="tag-list">
+                    <span>BRD</span>
+                    <span>FRD</span>
+                    <span>User Stories</span>
+                    <span>Process Mapping</span>
+                    <span>Flow Diagrams</span>
+                    <span>Process Documentation</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Professional Skills</h3>
+                <div class="tag-list">
+                    <span>Problem-Solving</span>
+                    <span>Analytical Thinking</span>
+                    <span>Attention to Detail</span>
+                    <span>Team Collaboration</span>
+                    <span>Communication</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CONTACT PANEL -->
+    <section class="panel" id="contact" aria-labelledby="contact-title"
+        aria-hidden="true">
+
+        <div class="panel-header pink">
+            <h2 id="contact-title">Join Party · Contact and hire</h2>
+            <button class="close-panel" aria-label="Close panel">×</button>
+        </div>
+
+        <div class="panel-body">
+
+            <h3>Let's connect and work together!</h3>
+
+            <p>
+                I'm interested in entry-level Business Analyst
+                opportunities where I can contribute my analytical
+                skills, learn from real-world projects and grow
+                professionally.
+            </p>
+
+            <div class="contact-card">
+                <strong>Email</strong>
+                <a href="mailto:akarthika0002@gmail.com">
+                    akarthika0002@gmail.com
+                </a>
+            </div>
+
+            <div class="contact-card">
+                <strong>Phone</strong>
+                <a href="tel:+918872776248">
+                    +91 88727 76248
+                </a>
+            </div>
+
+            <div class="contact-card">
+                <strong>Location</strong>
+                <span>Karaikudi, Tamil Nadu, India</span>
+            </div>
+
+            <div class="contact-buttons">
+                <a href="mailto:akarthika0002@gmail.com" class="action-button">
+                    Email Me
+                </a>
+
+                <a href="https://www.linkedin.com/in/karthika-ayyanan/"
+                    target="_blank" rel="noopener noreferrer" class="action-button">
+                    LinkedIn ↗
+                </a>
+
+                <a href="https://github.com/Karthikaa-A/"
+                    target="_blank" rel="noopener noreferrer" class="action-button">
+                    GitHub ↗
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="game-footer">
+        <p>© 2026 Karthika A. All Rights Reserved.</p>
+        <p>Built with curiosity and a passion for Business Analysis.</p>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
