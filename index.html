@@ -21,41 +21,49 @@
 </head>
 
 <body>
-<header class="game-header">
 
-    <div class="profile-mini">
-        <div class="avatar">KA</div>
-        <div>
-            <h3>Karthika A</h3>
-            <p>Lv. 1</p>
+    <!-- HEADER -->
+    <header class="game-header">
+
+        <div class="profile-mini">
+            <div class="avatar">KA</div>
+            <div>
+                <h3>Karthika A</h3>
+                <p>Lv. 1</p>
+            </div>
         </div>
-    </div>
 
-    <div class="analyst-card">
-        <h2>Turning data into meaningful decisions.</h2>
-        <p>Curious mind. Analytical thinking.</p>
-        <span>Open to Opportunities</span>
-    </div>
+        <div class="analyst-card">
+            <h2>Turning data into meaningful decisions.</h2>
+            <p>Curious mind. Analytical thinking.</p>
+            <span>Open to Opportunities</span>
+        </div>
 
-<div class="audio-controls">
-    <button id="sound-toggle" type="button">
-        🔊 Sound On
-    </button>
+        <!-- AUDIO CONTROLS -->
+        <div class="audio-controls">
 
-    <button id="music-toggle" type="button">
-        🎵 Music Off
-    </button>
-</div>
+            <button id="sound-toggle" type="button"
+                aria-pressed="true">
+                🔊 Sound On
+            </button>
 
-<audio id="background-music"
-       src="assets/background-music.mp3"
-       loop
-       preload="none">
-</audio>
-</div>
+            <button id="music-toggle" type="button"
+                aria-pressed="false">
+                🎵 Music Off
+            </button>
 
+        </div>
 
-</header>
+        <!-- BACKGROUND MUSIC -->
+        <audio
+            id="background-music"
+            src="./assets/background-music.mp3"
+            loop
+            preload="auto">
+        </audio>
+
+    </header>
+
 
     <!-- MAIN DASHBOARD -->
     <main class="dashboard">
@@ -65,7 +73,6 @@
             <p>Explore all six sections and discover my journey.</p>
         </div>
 
-        <!-- SIX DASHBOARD CARDS -->
         <section class="explore-grid" aria-label="Portfolio sections">
 
             <button class="explore-card yellow" data-panel="character"
@@ -122,12 +129,13 @@
 
 
     <!-- CHARACTER PANEL -->
-    <section class="panel" id="character" aria-labelledby="character-title"
-        aria-hidden="true">
+    <section class="panel" id="character"
+        aria-labelledby="character-title" aria-hidden="true">
 
         <div class="panel-header yellow">
             <h2 id="character-title">Character · Profile and stats</h2>
-            <button class="close-panel" aria-label="Close panel">×</button>
+            <button class="close-panel" type="button"
+                aria-label="Close panel">×</button>
         </div>
 
         <div class="panel-body">
@@ -196,12 +204,13 @@
 
 
     <!-- QUEST LOG PANEL -->
-    <section class="panel" id="quest" aria-labelledby="quest-title"
-        aria-hidden="true">
+    <section class="panel" id="quest"
+        aria-labelledby="quest-title" aria-hidden="true">
 
         <div class="panel-header pink">
             <h2 id="quest-title">Quest Log · Experience and CV</h2>
-            <button class="close-panel" aria-label="Close panel">×</button>
+            <button class="close-panel" type="button"
+                aria-label="Close panel">×</button>
         </div>
 
         <div class="panel-body">
@@ -285,12 +294,13 @@
 
 
     <!-- ANALYSIS LAB PANEL -->
-    <section class="panel" id="analysis" aria-labelledby="analysis-title"
-        aria-hidden="true">
+    <section class="panel" id="analysis"
+        aria-labelledby="analysis-title" aria-hidden="true">
 
         <div class="panel-header orange">
             <h2 id="analysis-title">Analysis Lab · How I think</h2>
-            <button class="close-panel" aria-label="Close panel">×</button>
+            <button class="close-panel" type="button"
+                aria-label="Close panel">×</button>
         </div>
 
         <div class="panel-body">
@@ -355,12 +365,13 @@
 
 
     <!-- INVENTORY / PROJECTS PANEL -->
-    <section class="panel" id="inventory" aria-labelledby="inventory-title"
-        aria-hidden="true">
+    <section class="panel" id="inventory"
+        aria-labelledby="inventory-title" aria-hidden="true">
 
         <div class="panel-header teal">
             <h2 id="inventory-title">Inventory · My projects</h2>
-            <button class="close-panel" aria-label="Close panel">×</button>
+            <button class="close-panel" type="button"
+                aria-label="Close panel">×</button>
         </div>
 
         <div class="panel-body">
@@ -452,12 +463,13 @@
 
 
     <!-- SKILL TREE PANEL -->
-    <section class="panel" id="skills" aria-labelledby="skills-title"
-        aria-hidden="true">
+    <section class="panel" id="skills"
+        aria-labelledby="skills-title" aria-hidden="true">
 
         <div class="panel-header yellow">
             <h2 id="skills-title">Skill Tree · Skills and tools</h2>
-            <button class="close-panel" aria-label="Close panel">×</button>
+            <button class="close-panel" type="button"
+                aria-label="Close panel">×</button>
         </div>
 
         <div class="panel-body">
@@ -518,12 +530,13 @@
 
 
     <!-- CONTACT PANEL -->
-    <section class="panel" id="contact" aria-labelledby="contact-title"
-        aria-hidden="true">
+    <section class="panel" id="contact"
+        aria-labelledby="contact-title" aria-hidden="true">
 
         <div class="panel-header pink">
             <h2 id="contact-title">Join Party · Contact and hire</h2>
-            <button class="close-panel" aria-label="Close panel">×</button>
+            <button class="close-panel" type="button"
+                aria-label="Close panel">×</button>
         </div>
 
         <div class="panel-body">
@@ -584,7 +597,8 @@
 
 
     <!-- JAVASCRIPT -->
-    <script src="script.js"></script>
+    <script src="./script.js"></script>
 
 </body>
 </html>
+
