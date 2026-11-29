@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Play individual sound effects
+    // Play sound effects
     function playTone(frequency, duration, volume = 0.04) {
         if (!soundEnabled) return;
 
@@ -71,7 +71,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 160);
     }
 
-    // Click sound
     function clickSound() {
         playTone(620, 0.10, 0.07);
 
@@ -80,18 +79,16 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 45);
     }
 
-    // Close sound
     function closeSound() {
         playTone(500, 0.14, 0.06);
     }
 
-    // Hover sound
     function hoverSound() {
         playTone(900, 0.05, 0.025);
     }
 
     // =====================================
-    // SOUND BUTTON
+    // BUTTON UPDATES
     // =====================================
 
     function updateSoundButton() {
@@ -107,31 +104,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
-    if (soundButton) {
-        soundButton.addEventListener("click", () => {
-
-            soundEnabled = !soundEnabled;
-
-            if (!soundEnabled) {
-                // Sound Off also pauses background music
-                musicWanted = false;
-
-                if (music) music.pause();
-
-            } else {
-                initializeAudio();
-                welcomeSound();
-            }
-
-            updateSoundButton();
-            updateMusicButton();
-        });
-    }
-
-    // =====================================
-    // BACKGROUND MUSIC
-    // =====================================
-
     function updateMusicButton() {
         if (!musicButton) return;
 
@@ -145,13 +117,18 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
+    // =====================================
+    // BACKGROUND MUSIC
+    // =====================================
+
     async function startMusic() {
         if (!music || !musicWanted || !soundEnabled) return;
 
         try {
             await music.play();
+            console.log("Background music started!");
         } catch (error) {
-            console.log("Music playback waiting for interaction:", error);
+            console.log("Music is waiting for visitor interaction:", error);
         }
     }
 
@@ -160,44 +137,102 @@ document.addEventListener("DOMContentLoaded", () => {
         music.volume = 0.50;
         music.loop = true;
 
-        // Attempt to start music when the website opens
+        // Try autoplay when the website opens
         startMusic();
 
-        // If autoplay is blocked, retry after visitor interaction
-        document.addEventListener("pointerdown", () => {
+        // Start music on the first visitor interaction.
+        // Don't handle the audio buttons here because
+        // their own click handlers control playback.
+        function firstInteraction(event) {
+
+            if (
+                event.target.closest("#music-toggle") ||
+                event.target.closest("#sound-toggle")
+            ) {
+                return;
+            }
+
+            initializeAudio();
+
             if (musicWanted && soundEnabled && music.paused) {
                 startMusic();
             }
 
-            initializeAudio();
             welcomeSound();
 
-        }, { once: true });
+            document.removeEventListener(
+                "pointerdown",
+                firstInteraction
+            );
+
+            document.removeEventListener(
+                "keydown",
+                firstInteraction
+            );
+        }
+
+        document.addEventListener("pointerdown", firstInteraction);
+        document.addEventListener("keydown", firstInteraction);
     }
 
-    // Music On / Off button
+    // =====================================
+    // SOUND ON / OFF
+    // =====================================
+
+    if (soundButton) {
+
+        soundButton.addEventListener("click", () => {
+
+            soundEnabled = !soundEnabled;
+
+            if (!soundEnabled) {
+
+                if (music) music.pause();
+
+            } else {
+
+                initializeAudio();
+
+                welcomeSound();
+
+                if (musicWanted) {
+                    startMusic();
+                }
+            }
+
+            updateSoundButton();
+            updateMusicButton();
+        });
+    }
+
+    // =====================================
+    // MUSIC ON / OFF
+    // =====================================
+
     if (musicButton && music) {
 
         musicButton.addEventListener("click", async () => {
 
-            if (!musicWanted) {
+            initializeAudio();
 
-                if (!soundEnabled) {
-                    soundEnabled = true;
-                    updateSoundButton();
-                }
-
-                musicWanted = true;
-                updateMusicButton();
-
-                await startMusic();
-
-            } else {
+            // If music is already playing, turn it off.
+            if (!music.paused) {
 
                 musicWanted = false;
                 music.pause();
-                updateMusicButton();
+
+            } else {
+
+                // If music is paused, start it.
+                musicWanted = true;
+                soundEnabled = true;
+
+                updateSoundButton();
+
+                await startMusic();
             }
+
+            updateMusicButton();
         });
     }
 
@@ -216,7 +251,8 @@ document.addEventListener("DOMContentLoaded", () => {
         ...document.querySelectorAll(".panel")
     ];
 
-    const closeButtons = document.querySelectorAll(".close-panel");
+    const closeButtons =
+        document.querySelectorAll(".close-panel");
 
     const dashboard = document.querySelector(".dashboard");
     const header = document.querySelector(".game-header");
@@ -296,7 +332,7 @@ document.addEventListener("DOMContentLoaded", () => {
         card.addEventListener("mouseenter", hoverSound);
     });
 
-    // Close button interactions
+    // Close buttons
     closeButtons.forEach(button => {
         button.addEventListener("click", closePanel);
     });
@@ -335,6 +371,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
 
 
 
