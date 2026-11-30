@@ -14,9 +14,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const musicButton = document.getElementById("music-toggle");
     const music = document.getElementById("background-music");
 
-    // Initialize sound effects
+    // =====================================
+    // INITIALIZE SOUND EFFECTS
+    // =====================================
+
     function initializeAudio() {
+
         if (!audioContext) {
+
             const AudioContext =
                 window.AudioContext || window.webkitAudioContext;
 
@@ -26,12 +31,18 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (audioContext.state === "suspended") {
-            audioContext.resume();
+            audioContext.resume().catch(error => {
+                console.log("Audio context error:", error);
+            });
         }
     }
 
-    // Play individual sound effects
+    // =====================================
+    // PLAY SOUND EFFECTS
+    // =====================================
+
     function playTone(frequency, duration, volume = 0.04) {
+
         if (!soundEnabled) return;
 
         initializeAudio();
@@ -45,6 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
         oscillator.frequency.value = frequency;
 
         gain.gain.setValueAtTime(volume, audioContext.currentTime);
+
         gain.gain.exponentialRampToValueAtTime(
             0.001,
             audioContext.currentTime + duration
@@ -59,6 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Welcome sound
     function welcomeSound() {
+
         if (welcomePlayed || !soundEnabled) return;
 
         welcomePlayed = true;
@@ -70,8 +83,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 160);
     }
 
-    // Other sound effects
+    // Click sound
     function clickSound() {
+
         playTone(620, 0.10, 0.07);
 
         setTimeout(() => {
@@ -79,132 +93,173 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 45);
     }
 
+    // Close sound
     function closeSound() {
         playTone(500, 0.14, 0.06);
     }
 
+    // Hover sound
     function hoverSound() {
         playTone(900, 0.05, 0.025);
     }
 
     // =====================================
-    // BUTTON UPDATES
+    // SOUND BUTTON
     // =====================================
 
     function updateSoundButton() {
+
         if (!soundButton) return;
 
         soundButton.textContent = soundEnabled
             ? "🔊 Sound On"
             : "🔇 Sound Off";
 
-        soundButton.setAttribute("aria-pressed", String(soundEnabled));
+        soundButton.setAttribute(
+            "aria-pressed",
+            String(soundEnabled)
+        );
     }
 
-    function updateMusicButton() {
-        if (!musicButton) return;
+    if (soundButton) {
 
-        musicButton.textContent = musicWanted
-            ? "🎵 Music On"
-            : "🎵 Music Off";
+        soundButton.addEventListener("click", () => {
 
-        musicButton.setAttribute("aria-pressed", String(musicWanted));
+            soundEnabled = !soundEnabled;
+
+            if (soundEnabled) {
+                initializeAudio();
+                welcomeSound();
+            }
+
+            // Sound effects are independent of background music.
+            updateSoundButton();
+        });
     }
 
     // =====================================
     // BACKGROUND MUSIC
     // =====================================
 
+    function updateMusicButton() {
+
+        if (!musicButton) return;
+
+        const isPlaying = music && !music.paused;
+
+        musicButton.textContent = isPlaying
+            ? "🎵 Music On"
+            : "🎵 Music Off";
+
+        musicButton.setAttribute(
+            "aria-pressed",
+            String(!!isPlaying)
+        );
+    }
+
     async function startMusic() {
-        if (!music || !musicWanted || !soundEnabled) return;
+
+        if (!music || !musicWanted) return;
 
         try {
+
             await music.play();
+
+            console.log("Background music started!");
+
         } catch (error) {
-            console.log("Browser waiting for music permission:", error);
+
+            console.log(
+                "Music is waiting for visitor interaction:",
+                error
+            );
         }
+
+        updateMusicButton();
     }
 
     if (music) {
-        music.volume = 0.50;
+
+        music.volume = 0.5;
         music.loop = true;
 
-        // Try autoplay when the website loads
+        // Update button whenever playback changes.
+        music.addEventListener("play", updateMusicButton);
+        music.addEventListener("pause", updateMusicButton);
+        music.addEventListener("ended", updateMusicButton);
+
+        // Attempt autoplay when the website opens.
         startMusic();
 
-        // Browser may block autoplay.
-        // Retry on the visitor's first interaction.
-        const enableFirstInteraction = () => {
-            initializeAudio();
+        // Retry after the first interaction.
+        function firstInteraction(event) {
 
-            if (musicWanted && soundEnabled && music.paused) {
+            const target = event.target;
+
+            // Do not interfere with audio button clicks.
+            if (
+                target instanceof Element &&
+                (
+                    target.closest("#music-toggle") ||
+                    target.closest("#sound-toggle")
+                )
+            ) {
+                return;
+            }
+
+            initializeAudio();
+            welcomeSound();
+
+            if (musicWanted && music.paused) {
                 startMusic();
             }
 
-            welcomeSound();
-        };
+            document.removeEventListener(
+                "pointerdown",
+                firstInteraction
+            );
+
+            document.removeEventListener(
+                "keydown",
+                firstInteraction
+            );
+        }
 
         document.addEventListener(
             "pointerdown",
-            enableFirstInteraction,
-            { once: true }
+            firstInteraction
         );
 
         document.addEventListener(
             "keydown",
-            enableFirstInteraction,
-            { once: true }
+            firstInteraction
         );
     }
 
     // =====================================
-    // SOUND ON / OFF
-    // =====================================
-
-    if (soundButton) {
-        soundButton.addEventListener("click", () => {
-
-            soundEnabled = !soundEnabled;
-
-            if (!soundEnabled) {
-                if (music) music.pause();
-            } else {
-                initializeAudio();
-
-                // Resume music if it was wanted
-                startMusic();
-                welcomeSound();
-            }
-
-            updateSoundButton();
-            updateMusicButton();
-        });
-    }
-
-    // =====================================
-    // MUSIC ON / OFF
+    // MUSIC ON / OFF BUTTON
     // =====================================
 
     if (musicButton && music) {
+
         musicButton.addEventListener("click", async () => {
 
-            if (!musicWanted) {
+            if (music.paused) {
 
+                // Start music when clicked.
                 musicWanted = true;
-                soundEnabled = true;
-
-                updateSoundButton();
-                updateMusicButton();
 
                 await startMusic();
 
             } else {
 
+                // Pause music when clicked.
                 musicWanted = false;
-                music.pause();
 
-                updateMusicButton();
+                music.pause();
             }
+
+            updateMusicButton();
         });
     }
 
@@ -232,7 +287,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let selectedIndex = 0;
 
-    // Open panel
+    // =====================================
+    // OPEN PANEL
+    // =====================================
+
     function openPanel(panelId) {
 
         const panel = document.getElementById(panelId);
@@ -242,11 +300,14 @@ document.addEventListener("DOMContentLoaded", () => {
         clickSound();
 
         panels.forEach(p => {
+
             p.classList.remove("active");
+
             p.setAttribute("aria-hidden", "true");
         });
 
         panel.classList.add("active");
+
         panel.setAttribute("aria-hidden", "false");
 
         document.body.style.overflow = "hidden";
@@ -266,13 +327,18 @@ document.addEventListener("DOMContentLoaded", () => {
         panel.querySelector(".close-panel")?.focus();
     }
 
-    // Close panel
+    // =====================================
+    // CLOSE PANEL
+    // =====================================
+
     function closePanel() {
 
         closeSound();
 
         panels.forEach(p => {
+
             p.classList.remove("active");
+
             p.setAttribute("aria-hidden", "true");
         });
 
@@ -293,19 +359,28 @@ document.addEventListener("DOMContentLoaded", () => {
         cards[selectedIndex]?.focus();
     }
 
-    // Dashboard card interactions
+    // =====================================
+    // DASHBOARD CARD INTERACTIONS
+    // =====================================
+
     cards.forEach((card, index) => {
 
         card.addEventListener("click", () => {
+
             selectedIndex = index;
+
             openPanel(card.dataset.panel);
         });
 
         card.addEventListener("mouseenter", hoverSound);
     });
 
-    // Close buttons
+    // =====================================
+    // CLOSE BUTTONS
+    // =====================================
+
     closeButtons.forEach(button => {
+
         button.addEventListener("click", closePanel);
     });
 
@@ -315,16 +390,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.addEventListener("keydown", event => {
 
-        const activePanel = document.querySelector(".panel.active");
+        const activePanel =
+            document.querySelector(".panel.active");
 
         if (event.key === "Escape" && activePanel) {
+
             closePanel();
+
             return;
         }
 
         if (activePanel || cards.length === 0) return;
 
         if (event.key === "ArrowRight") {
+
             event.preventDefault();
 
             selectedIndex =
@@ -334,6 +413,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (event.key === "ArrowLeft") {
+
             event.preventDefault();
 
             selectedIndex =
